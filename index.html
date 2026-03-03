@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jayanth K - Data Engineer | AI/ML Specialist | SDET</title>
+    <meta name="description" content="Data Engineer with expertise in ETL pipelines, AI/ML integration, and test automation. GCP, AWS, Databricks certified.">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #131821;
+            --bg-tertiary: #1a1f2e;
+            --bg-card: #1e2535;
+            --text-primary: #e8edf5;
+            --text-secondary: #8b95a8;
+            --text-muted: #5c6574;
+            --accent-primary: #00d4ff;
+            --accent-secondary: #00ff88;
+            --accent-tertiary: #ff3366;
+            --border-color: #252d3d;
+            --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #00ff88 100%);
+            --gradient-secondary: linear-gradient(135deg, #ff3366 0%, #ff7a00 100%);
+            --gradient-mesh: radial-gradient(at 20% 30%, rgba(0, 212, 255, 0.15) 0px, transparent 50%),
+                            radial-gradient(at 80% 70%, rgba(0, 255, 136, 0.12) 0px, transparent 50%),
+                            radial-gradient(at 40% 90%, rgba(255, 51, 102, 0.1) 0px, transparent 50%);
+        }
+
+        body.light-theme {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fb;
+            --bg-tertiary: #f0f2f5;
+            --bg-card: #ffffff;
+            --text-primary: #1a1f2e;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --accent-primary: #0066cc;
+            --accent-secondary: #00a878;
+            --accent-tertiary: #e63946;
+            --border-color: #e2e8f0;
+            --gradient-primary: linear-gradient(135deg, #0066cc 0%, #00a878 100%);
+            --gradient-secondary: linear-gradient(135deg, #e63946 0%, #ff6b35 100%);
+            --gradient-mesh: radial-gradient(at 20% 30%, rgba(0, 102, 204, 0.08) 0px, transparent 50%),
+                            radial-gradient(at 80% 70%, rgba(0, 168, 120, 0.08) 0px, transparent 50%),
+                            radial-gradient(at 40% 90%, rgba(230, 57, 70, 0.08) 0px, transparent 50%);
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Background Effect */
+        .bg-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: var(--gradient-mesh);
+            opacity: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        body.light-theme header {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-tertiary);
+            transform: rotate(15deg);
+        }
+
+        .btn-contact {
+            padding: 0.75rem 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 8rem 2rem 4rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            min-height: 95vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 800px;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.25rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            color: var(--accent-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            animation: slideDown 0.6s ease;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-secondary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+            animation: slideUp 0.6s ease 0.2s both;
+        }
+
+        .hero h1 .highlight {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 2rem;
+            animation: slideUp 0.6s ease 0.4s both;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            max-width: 650px;
+            margin-bottom: 3rem;
+            animation: slideUp 0.6s ease 0.6s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            animation: slideUp 0.6s ease 0.8s both;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: slideUp 0.6s ease 1s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--accent-primary);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            color: var(--accent-primary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.1);
+        }
+
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        /* Experience Timeline */
+        .experience-timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gradient-primary);
+        }
+
+        .experience-item {
+            position: relative;
+            margin-bottom: 4rem;
+            padding-left: 2rem;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -3.5rem;
+            top: 0.5rem;
+            width: 14px;
+            height: 14px;
+            background: var(--accent-primary);
+            border: 3px solid var(--bg-primary);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--bg-secondary);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .experience-title h3 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .experience-company {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .experience-meta {
+            text-align: right;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .experience-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .achievements {
+            list-style: none;
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .achievements li {
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .achievements li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--accent-secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-badge {
+            padding: 0.4rem 0.9rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 25px 70px rgba(0, 212, 255, 0.15);
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-header {
+            padding: 2rem 2rem 1rem;
+        }
+
+        .project-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-type {
+            padding: 0.4rem 0.9rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .project-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-highlights {
+            list-style: none;
+            display: grid;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-highlights li {
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .project-highlights li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-secondary);
+            font-weight: bold;
+        }
+
+        .project-footer {
+            padding: 0 2rem 2rem;
+        }
+
+        .project-impact {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            padding: 1.25rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+
+        .impact-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .impact-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .impact-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.75rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .cert-card:hover {
+            transform: translateX(8px);
+            border-color: var(--accent-primary);
+            background: var(--bg-secondary);
+        }
+
+        .cert-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .cert-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            color: var(--text-primary);
+        }
+
+        .cert-issuer {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+.cert-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .cert-link:hover {
+            gap: 0.75rem;
+            text-decoration: underline;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (max-width: 968px) {
+    .contact-info {
+        grid-template-columns: 1fr;
+    }
+}
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-3px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-details a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .contact-details a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav.mobile-open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-primary);
+                padding: 2rem;
+                border-top: 1px solid var(--border-color);
+                gap: 1.5rem;
+            }
+
+            .hero {
+                padding-top: 4rem;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .stat-value {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 5rem 1.5rem;
+            }
+
+            .experience-timeline {
+                padding-left: 1.5rem;
+            }
+
+            .experience-item {
+                padding-left: 1.5rem;
+            }
+
+            .projects-grid,
+            .skills-grid,
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-impact {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-effect"></div>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <div class="logo code-font">JK</div>
+                <nav id="mainNav">
+                    <a href="#home">Home</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#certifications">Certifications</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+                    <a href="#contact" class="btn-contact">Hire Me</a>
+                    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="hero-tag">
+                    <span class="status-dot"></span>
+                    Available for new opportunities
+                </div>
+                <h1>Hi, I'm <span class="highlight">Jayanth K</span></h1>
+                <p class="subtitle">Data Engineer | AI/ML Specialist | SDET</p>
+                <p>Transforming raw data into actionable insights through scalable ETL pipelines, AI/ML integration, and robust testing frameworks. Passionate about building data-driven solutions that drive business value.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">5.5M+</div>
+                        <div class="stat-label">Records Processed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">50%</div>
+                        <div class="stat-label">Efficiency Gain</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">8,200+</div>
+                        <div class="stat-label">AI-Validated Records</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4.0</div>
+                        <div class="stat-label">GPA (MS)</div>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        View Projects
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="/mnt/user-data/uploads/JK_DE__1_.pdf" download class="btn btn-secondary">
+                        Download Resume
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <div class="section-header reveal">
+                <div class="section-tag">Tech Stack</div>
+                <h2 class="section-title">Technical Expertise</h2>
+                <p class="section-subtitle">Full-stack data engineering, AI/ML integration, and quality assurance capabilities</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-category reveal">
+                    <div class="skill-icon">🔧</div>
+                    <h3>Data Engineering</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">PySpark</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Databricks</span>
+                        <span class="skill-tag">Apache Spark</span>
+                        <span class="skill-tag">Hadoop</span>
+                        <span class="skill-tag">Kafka</span>
+                        <span class="skill-tag">Airflow</span>
+                        <span class="skill-tag">dbt</span>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal">
+                    <div class="skill-icon">🤖</div>
+                    <h3>AI/ML & LLM</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Gemini 1.5 Pro</span>
+                        <span class="skill-tag">Claude</span>
+                        <span class="skill-tag">OpenAI</span>
+                        <span class="skill-tag">LangChain</span>
+                        <span class="skill-tag">Prompt Engineering</span>
+                        <span class="skill-tag">MLflow</span>
+                        <span class="skill-tag">Hugging Face</span>
+                        <span class="skill-tag">RapidMiner</span>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal">
+                    <div class="skill-icon">☁️</div>
+                    <h3>Cloud Platforms</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">GCP</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">BigQuery</span>
+                        <span class="skill-tag">Dataproc</span>
+                        <span class="skill-tag">Lambda</span>
+                        <span class="skill-tag">S3</span>
+                        <span class="skill-tag">EC2</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Kubernetes</span>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal">
+                    <div class="skill-icon">🗄️</div>
+                    <h3>Databases</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">Snowflake</span>
+                        <span class="skill-tag">Hive</span>
+                        <span class="skill-tag">Oracle</span>
+                        <span class="skill-tag">Delta Lake</span>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal">
+                    <div class="skill-icon">🧪</div>
+                    <h3>QA & Testing</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Selenium</span>
+                        <span class="skill-tag">Cypress</span>
+                        <span class="skill-tag">TOSCA</span>
+                        <span class="skill-tag">Postman</span>
+                        <span class="skill-tag">JMeter</span>
+                        <span class="skill-tag">TestNG</span>
+                        <span class="skill-tag">JUnit</span>
+                        <span class="skill-tag">REST Assured</span>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal">
+                    <div class="skill-icon">⚙️</div>
+                    <h3>DevOps & Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Jenkins</span>
+                        <span class="skill-tag">GitLab CI/CD</span>
+                        <span class="skill-tag">Azure DevOps</span>
+                        <span class="skill-tag">JIRA</span>
+                        <span class="skill-tag">Terraform</span>
+                        <span class="skill-tag">Maven</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- Experience Section -->
+        <section id="experience">
+            <div class="section-header reveal">
+                <div class="section-tag">Career Journey</div>
+                <h2 class="section-title">Professional Experience</h2>
+                <p class="section-subtitle">Building data infrastructure and ensuring quality across organizations</p>
+            </div>
+
+            <div class="experience-timeline">
+                <!-- UNT - Metadata QA (MOST RECENT - CURRENT) -->
+                <div class="experience-item reveal">
+                    <div class="experience-header">
+                        <div class="experience-title">
+                            <h3>Metadata Quality Assurance Assistant</h3>
+                            <div class="experience-company">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+                                </svg>
+                                University of North Texas
+                            </div>
+                        </div>
+                        <div class="experience-meta">
+                            <div>Sep 2024 – Dec 2025</div>
+                            <div>Denton, Texas</div>
+                        </div>
+                    </div>
+                    <p class="experience-description">
+                        Led AI-driven metadata quality assurance for 8,200+ digital library records, implementing automated validation frameworks using Gemini 1.5 Pro and Claude.
+                    </p>
+                    <ul class="achievements">
+                        <li>Built Python automation scripts reducing manual data processing effort by <strong>50%</strong></li>
+                        <li>Designed and validated LLM performance with <strong>40% reduction in hallucinations</strong></li>
+                        <li>Created comprehensive test cases for functional and non-functional requirements validation</li>
+                        <li>Implemented schema evolution strategies with zero downtime during system upgrades</li>
+                        <li>Conducted rigorous data annotation and analysis ensuring semantic consistency</li>
+                    </ul>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">Gemini 1.5 Pro</span>
+                        <span class="tech-badge">Claude</span>
+                        <span class="tech-badge">LangChain</span>
+                        <span class="tech-badge">FastAPI</span>
+                        <span class="tech-badge">SQL</span>
+                    </div>
+                </div>
+
+                <!-- Luminity Digital -->
+                <div class="experience-item reveal">
+                    <div class="experience-header">
+                        <div class="experience-title">
+                            <h3>Data Engineer</h3>
+                            <div class="experience-company">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 12 7.4l3.38 4.6L17 10.83 14.92 8H20v6z"/>
+                                </svg>
+                                Luminity Digital Inc
+                            </div>
+                        </div>
+                        <div class="experience-meta">
+                            <div>May 2025 – Aug 2025</div>
+                            <div>Texas, United States</div>
+                        </div>
+                    </div>
+                    <p class="experience-description">
+                        Engineered production ETL pipelines on Databricks for the Genie Space analytics platform, integrating LLM APIs for natural language database querying.
+                    </p>
+                    <ul class="achievements">
+                        <li>Optimized PySpark jobs through advanced partitioning and caching, improving query performance by <strong>10%</strong> and reducing cloud costs by <strong>3%</strong></li>
+                        <li>Integrated LLM APIs (OpenAI, Claude) into data workflows, reducing ad-hoc data requests by <strong>5%</strong></li>
+                        <li>Maintained <strong>100% data integrity</strong> through automated validation scripts with PII security compliance</li>
+                        <li>Partnered with data science teams to productionize ML models using MLflow</li>
+                    </ul>
+                    <div class="tech-stack">
+                        <span class="tech-badge">PySpark</span>
+                        <span class="tech-badge">Databricks</span>
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">LLM APIs</span>
+                        <span class="tech-badge">MLflow</span>
+                        <span class="tech-badge">SQL</span>
+                    </div>
+                </div>
+<!-- Cognizant Programmer Analyst -->
+                <div class="experience-item reveal">
+                    <div class="experience-header">
+                        <div class="experience-title">
+                            <h3>Programmer Analyst</h3>
+                            <div class="experience-company">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                </svg>
+                                Cognizant Technology Solutions
+                            </div>
+                        </div>
+                        <div class="experience-meta">
+                            <div>Oct 2022 – Jan 2024</div>
+                            <div>Bengaluru, India</div>
+                        </div>
+                    </div>
+                    <p class="experience-description">
+                        Developed scalable microservices and data pipelines for the Shipment Aggregation product in logistics/supply chain domain, working across the full software development lifecycle from design to production deployment.
+                    </p>
+                    <ul class="achievements">
+                        <li>Engineered event-driven data pipelines using <strong>AWS Lambda, SQS, and SNS</strong> to decouple and process shipment data from logistics microservices</li>
+                        <li>Optimized backend SQL logic for PostgreSQL Aurora, identifying routing inefficiencies that contributed to <strong>$1.2M in annual cost savings</strong></li>
+                        <li>Implemented CI/CD pipelines using GitLab and Jenkins, reducing release time by <strong>70%</strong> through automated testing and deployment</li>
+                        <li>Executed critical data migration project, writing validation scripts to ensure consistency between legacy systems and new cloud architecture</li>
+                        <li>Developed reusable Terraform modules to provision database resources, streamlining onboarding of the Humanitec internal developer platform</li>
+                        <li>Designed and maintained relational database schemas for logistics APIs, ensuring referential integrity and supporting complex data queries</li>
+                        <li>Led deployment of <strong>4 core projects</strong> (PNAU, MWNZ, MWAU, MWCN) spanning backend services, database optimization, and infrastructure automation</li>
+                    </ul>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Java</span>
+                        <span class="tech-badge">Spring Boot</span>
+                        <span class="tech-badge">AWS Lambda</span>
+                        <span class="tech-badge">PostgreSQL</span>
+                        <span class="tech-badge">Terraform</span>
+                        <span class="tech-badge">GitLab CI/CD</span>
+                        <span class="tech-badge">Jenkins</span>
+                        <span class="tech-badge">Microservices</span>
+                    </div>
+                </div>
+
+                <!-- Cognizant Intern -->
+                <div class="experience-item reveal">
+                    <div class="experience-header">
+                        <div class="experience-title">
+                            <h3>Software Engineering Intern</h3>
+                            <div class="experience-company">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                </svg>
+                                Cognizant Technology Solutions
+                            </div>
+                        </div>
+                        <div class="experience-meta">
+                            <div>Apr 2022 – Jun 2022</div>
+                            <div>Bengaluru, India</div>
+                        </div>
+                    </div>
+                    <p class="experience-description">
+                        Contributed to full-stack development initiatives for web applications, working with cross-functional teams to deliver quality software through Agile methodologies.
+                    </p>
+                    <ul class="achievements">
+                        <li>Developed automated test scripts using <strong>Java and Selenium</strong> to validate web application functionality, identifying and reporting <strong>150+ defects</strong> in code logic</li>
+                        <li>Built internal dashboards using <strong>SQL and Tableau</strong> to visualize testing metrics and system performance for engineering leadership</li>
+                        <li>Participated in Agile sprints, assisting developers in debugging code logic and ensuring requirements were met before release</li>
+                        <li>Collaborated with backend teams to understand data requirements and validate API workflows for logistics applications</li>
+                        <li>Gained hands-on experience in software development lifecycle, from requirements analysis to production deployment</li>
+                    </ul>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Java</span>
+                        <span class="tech-badge">Selenium</span>
+                        <span class="tech-badge">SQL</span>
+                        <span class="tech-badge">Tableau</span>
+                        <span class="tech-badge">Agile</span>
+                        <span class="tech-badge">REST APIs</span>
+                    </div>
+                </div>       
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="section-header reveal">
+                <div class="section-tag">Portfolio</div>
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle">Data engineering, AI/ML, and analytics projects showcasing end-to-end capabilities</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1: Shutdown Network Support -->
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <div class="project-meta">
+                            <span class="project-type">Data Engineering</span>
+                            <span class="project-date">Nov 2025 - Dec 2025</span>
+                        </div>
+                        <h3>Shutdown Network Support</h3>
+                        <p>Engineered scalable ETL pipeline on GCP to predict economic ripple effects by fusing 5.5M+ historical census records with real-time unemployment streaming data.</p>
+                        
+                        <ul class="project-highlights">
+                            <li>Deployed Dataproc (Hadoop/Spark) cluster for distributed processing</li>
+                            <li>Utilized Hive for structured batch querying with optimized performance</li>
+                            <li>Designed tiered storage architecture in GCS for static and streaming data</li>
+                            <li>Enabled data science teams to forecast economic stress points</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="project-footer">
+                        <div class="project-impact">
+                            <div class="impact-stat">
+                                <div class="impact-value">5.5M+</div>
+                                <div class="impact-label">Records Processed</div>
+                            </div>
+                            <div class="impact-stat">
+                                <div class="impact-value">100%</div>
+                                <div class="impact-label">Data Accuracy</div>
+                            </div>
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech-badge">GCP</span>
+                            <span class="tech-badge">Spark</span>
+                            <span class="tech-badge">Hadoop</span>
+                            <span class="tech-badge">Hive</span>
+                            <span class="tech-badge">BigQuery</span>
+                            <span class="tech-badge">Python</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: LLM Metadata Quality -->
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <div class="project-meta">
+                            <span class="project-type">AI/ML</span>
+                            <span class="project-date">Jan 2025 - May 2025</span>
+                        </div>
+                        <h3>LLM-Based Metadata Quality Evaluation</h3>
+                        <p>Designed AI-driven metadata quality framework using Gemini 1.5 Pro for UNT Digital Library, implementing zero/few-shot prompting for automated validation of 8,200+ records.</p>
+                        
+                        <ul class="project-highlights">
+                            <li>Implemented FastAPI backend with PyPDF2 for document parsing</li>
+                            <li>Built interactive dashboards using Chart.js for quality metrics</li>
+                            <li>Achieved 20-40% improvement in metadata completeness</li>
+                            <li>Reduced semantic inconsistencies through embedding analysis</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="project-footer">
+                        <div class="project-impact">
+                            <div class="impact-stat">
+                                <div class="impact-value">40%</div>
+                                <div class="impact-label">Quality Improvement</div>
+                            </div>
+                            <div class="impact-stat">
+                                <div class="impact-value">8.2K+</div>
+                                <div class="impact-label">Records Validated</div>
+                            </div>
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Gemini 1.5 Pro</span>
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">FastAPI</span>
+                            <span class="tech-badge">Prompt Engineering</span>
+                            <span class="tech-badge">NLP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Advanced Analytics -->
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <div class="project-meta">
+                            <span class="project-type">Data Analysis</span>
+                            <span class="project-date">Sep 2025 - Dec 2025</span>
+                        </div>
+                        <h3>Advanced Analytics & Strategic Insights</h3>
+                        <p>Developed comprehensive analytics portfolio demonstrating full data lifecycle proficiency, from web scraping to complex ML modeling with 1,000+ narrative profiles.</p>
+                        
+                        <ul class="project-highlights">
+                            <li>Automated web scraping with BeautifulSoup extracting structured data</li>
+                            <li>Applied Logistic Regression and Decision Trees achieving 80% AUC</li>
+                            <li>Implemented text mining pipeline using TF-IDF and k-Means clustering</li>
+                            <li>Market Basket Analysis via FP-Growth identifying purchasing patterns</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="project-footer">
+                        <div class="project-impact">
+                            <div class="impact-stat">
+                                <div class="impact-value">80%</div>
+                                <div class="impact-label">Model AUC</div>
+                            </div>
+                            <div class="impact-stat">
+                                <div class="impact-value">1K+</div>
+                                <div class="impact-label">Profiles Analyzed</div>
+                            </div>
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">BeautifulSoup</span>
+                            <span class="tech-badge">RapidMiner</span>
+                            <span class="tech-badge">ML</span>
+                            <span class="tech-badge">NLP</span>
+                            <span class="tech-badge">TF-IDF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Housing Price EDA -->
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <div class="project-meta">
+                            <span class="project-type">Data Analysis</span>
+                            <span class="project-date">Feb 2025 - May 2025</span>
+                        </div>
+                        <h3>Housing Price Exploratory Data Analysis</h3>
+                        <p>Conducted comprehensive statistical analysis and predictive modeling on 20,437 property records to identify key drivers of housing prices.</p>
+                        
+                        <ul class="project-highlights">
+                            <li>Built Multiple Linear Regression models achieving R² of 0.60</li>
+                            <li>Identified +$281 price increase per additional square foot</li>
+                            <li>Applied ANOVA, Tukey HSD tests for statistical validation (p < 0.001)</li>
+                            <li>Created interactive visualizations for stakeholder insights</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="project-footer">
+                        <div class="project-impact">
+                            <div class="impact-stat">
+                                <div class="impact-value">0.70</div>
+                                <div class="impact-label">Correlation</div>
+                            </div>
+                            <div class="impact-stat">
+                                <div class="impact-value">20K+</div>
+                                <div class="impact-label">Records</div>
+                            </div>
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech-badge">R</span>
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">Statistics</span>
+                            <span class="tech-badge">Regression</span>
+                            <span class="tech-badge">Visualization</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: MARS System -->
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <div class="project-meta">
+                            <span class="project-type">Test Automation</span>
+                            <span class="project-date">Jan 2023 - Jan 2024</span>
+                        </div>
+                        <h3>System Interactivity & Automation (MARS)</h3>
+                        <p>Designed hybrid test automation framework using Java and Selenium for logistics application, ensuring robust UI test coverage and quality.</p>
+                        
+                        <ul class="project-highlights">
+                            <li>Reduced manual regression testing effort by 15% through automation</li>
+                            <li>Created comprehensive test plans aligned with functional requirements</li>
+                            <li>Integrated automated scripts with CI/CD pipelines</li>
+                            <li>Implemented efficient defect tracking and resolution workflows</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="project-footer">
+                        <div class="project-impact">
+                            <div class="impact-stat">
+                                <div class="impact-value">15%</div>
+                                <div class="impact-label">Manual Effort ↓</div>
+                            </div>
+                            <div class="impact-stat">
+                                <div class="impact-value">150+</div>
+                                <div class="impact-label">Defects Found</div>
+                            </div>
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Java</span>
+                            <span class="tech-badge">Selenium</span>
+                            <span class="tech-badge">TOSCA</span>
+                            <span class="tech-badge">TestNG</span>
+                            <span class="tech-badge">SAP FIORI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6: Global Trends Forecasting -->
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <div class="project-meta">
+                            <span class="project-type">Analytics</span>
+                            <span class="project-date">Feb 2025 - Apr 2025</span>
+                        </div>
+                        <h3>Forecasting Global Trend Dynamics</h3>
+                        <p>Analyzed 10,000 global trends (Tech, Finance, Sustainability) from 2023–2024 to forecast dynamics for 2025 using advanced analytics.</p>
+                        
+                        <ul class="project-highlights">
+                            <li>Created interactive Tableau dashboards with sentiment analysis</li>
+                            <li>Conducted hypothesis testing and correlation analysis</li>
+                            <li>Identified Tech trends dominating with positive sentiment</li>
+                            <li>Provided actionable intelligence for strategic planning</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="project-footer">
+                        <div class="project-impact">
+                            <div class="impact-stat">
+                                <div class="impact-value">10K</div>
+                                <div class="impact-label">Trends Analyzed</div>
+                            </div>
+                            <div class="impact-stat">
+                                <div class="impact-value">3</div>
+                                <div class="impact-label">Sectors</div>
+                            </div>
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Tableau</span>
+                            <span class="tech-badge">SQL</span>
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">Statistics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- Certifications Section -->
+        <section id="certifications">
+            <div class="section-header reveal">
+                <div class="section-tag">Credentials</div>
+                <h2 class="section-title">Certifications & Awards</h2>
+                <p class="section-subtitle">Industry-recognized certifications demonstrating expertise</p>
+            </div>
+
+            <div class="cert-grid">
+                <div class="cert-card reveal">
+                    <div class="cert-icon">📊</div>
+                    <div class="cert-info">
+                        <h4>Databricks Certified Data Engineer Professional</h4>
+                        <p class="cert-issuer">Databricks</p>
+                        <a href="https://credentials.databricks.com/c8ab14c5-3e17-425f-9bbd-86ec922a6e8c" target="_blank" class="cert-link">View Certificate →</a>
+                    </div>
+                </div>
+
+                <div class="cert-card reveal">
+                    <div class="cert-icon">🤖</div>
+                    <div class="cert-info">
+                        <h4>Databricks Certified Machine Learning Professional</h4>
+                        <p class="cert-issuer">Databricks</p>
+                        <a href="https://credentials.databricks.com/f2d68079-a3cb-4b32-afa7-95a8778309c3" target="_blank" class="cert-link">View Certificate →</a>
+                    </div>
+                </div>
+
+                <div class="cert-card reveal">
+                    <div class="cert-icon">✨</div>
+                    <div class="cert-info">
+                        <h4>Databricks Certified GenAI Engineering Associate</h4>
+                        <p class="cert-issuer">Databricks</p>
+                        <a href="https://credentials.databricks.com/c24f9b11-3eab-4192-bb3f-ad2cc1e25207" target="_blank" class="cert-link">View Certificate →</a>
+                    </div>
+                </div>
+
+                <div class="cert-card reveal">
+                    <div class="cert-icon">📈</div>
+                    <div class="cert-info">
+                        <h4>Databricks Certified Data Analyst Associate</h4>
+                        <p class="cert-issuer">Databricks</p>
+                        <a href="https://credentials.databricks.com/ea1f5807-eec3-468b-9726-8242f2f7cbf9" target="_blank" class="cert-link">View Certificate →</a>
+                    </div>
+                </div>
+
+                <div class="cert-card reveal">
+                    <div class="cert-icon">☁️</div>
+                    <div class="cert-info">
+                        <h4>AWS Certified Cloud Practitioner</h4>
+                        <p class="cert-issuer">Amazon Web Services</p>
+                        <a href="#" class="cert-link" style="opacity: 0.5;">View Certificate →</a>
+                    </div>
+                </div>
+
+                <div class="cert-card reveal">
+                    <div class="cert-icon">🧠</div>
+                    <div class="cert-info">
+                        <h4>AWS Certified AI Practitioner</h4>
+                        <p class="cert-issuer">Amazon Web Services</p>
+                        <a href="https://www.credly.com/badges/9deb26d9-4236-47e9-97ca-e36489863253" target="_blank" class="cert-link">View Certificate →</a>
+                    </div>
+                </div>
+
+                <div class="cert-card reveal">
+                    <div class="cert-icon">⚙️</div>
+                    <div class="cert-info">
+                        <h4>Automation Specialist Level 1 & 2</h4>
+                        <p class="cert-issuer">Tricentis TOSCA</p>
+                        <a href="#" class="cert-link" style="opacity: 0.5;">View Certificate →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+<!-- Contact Section -->
+        <section id="contact">
+            <div class="section-header reveal">
+                <div class="section-tag">Get In Touch</div>
+                <h2 class="section-title">Let's Connect</h2>
+                <p class="section-subtitle">Open to Data Engineer, Data Analyst, and SDET opportunities</p>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item reveal">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <a href="mailto:jayanthk121999@gmail.com">Email</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item reveal">
+                        <div class="contact-icon">💼</div>
+                        <div class="contact-details">
+                            <h4>LinkedIn</h4>
+                            <a href="https://linkedin.com/in/jay-k-212099219" target="_blank">LinkedIn</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item reveal">
+                        <div class="contact-icon">💻</div>
+                        <div class="contact-details">
+                            <h4>GitHub</h4>
+                            <a href="https://github.com/JayanthK99" target="_blank">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="social-links">
+                <a href="https://linkedin.com/in/jay-k-212099219" class="social-link" target="_blank" title="LinkedIn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+                <a href="https://github.com/JayanthK99" class="social-link" target="_blank" title="GitHub">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="mailto:jayanthk121999@gmail.com" class="social-link" title="Email">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                </a>
+            </div>
+            <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">
+                © 2026 Jayanth K. Built with passion for data engineering and quality.
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.875rem;">
+                Open to relocation and remote opportunities. Let's connect and create impactful data solutions together!
+            </p>
+        </footer>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Visitor Tracking
+        (function() {
+            const hasVisited = sessionStorage.getItem('portfolio_visited');
+            if (hasVisited) return;
+
+            const visitorData = {
+                timestamp: new Date().toISOString(),
+                userAgent: navigator.userAgent,
+                referrer: document.referrer || 'Direct visit',
+                location: window.location.href,
+                screenResolution: window.screen.width + 'x' + window.screen.height,
+                language: navigator.language,
+                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+            };
+
+            console.log('New visitor tracked:', visitorData);
+            sessionStorage.setItem('portfolio_visited', 'true');
+
+            // TODO: Send to your backend API
+            // fetch('/api/notify-visit', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify(visitorData)
+            // }).catch(console.error);
+        })();
+
+        // Theme Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.querySelector('.theme-toggle');
+            body.classList.toggle('light-theme');
+            
+            if (body.classList.contains('light-theme')) {
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'light');
+            } else {
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-theme');
+            document.querySelector('.theme-toggle').textContent = '☀️';
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('mobile-open');
+        }
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
